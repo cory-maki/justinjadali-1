@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About Justin Jadali | Mechanical Engineer &amp; Biomedical Engineering Researcher | New Haven</title>
+<meta name="description" content="About Justin Jadali: mechanical engineer and biomedical engineering researcher at Yale studying alginate microparticles, vascularization, and tissue engineering."/>
+<link rel="canonical" href="https://justinjadali-1.netlify.app/about.html"/>
+<meta property="og:type" content="profile"/>
+<meta property="og:site_name" content="Justin Jadali"/>
+<meta property="og:title" content="About Justin Jadali | Mechanical Engineer &amp; Biomedical Engineering Researcher | New Haven"/>
+<meta property="og:description" content="About Justin Jadali: mechanical engineer and biomedical engineering researcher at Yale studying alginate microparticles, vascularization, and tissue engineering."/>
+<meta property="og:image" content="https://justinjadali-1.netlify.app/images/hero.jpg"/>
+<meta property="og:url" content="https://justinjadali-1.netlify.app/about.html"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://justinjadali-1.netlify.app/#person",
+      "name": "Justin Jadali",
+      "jobTitle": "Mechanical Engineer & Biomedical Engineering Researcher",
+      "url": "https://justinjadali-1.netlify.app/",
+      "image": "https://justinjadali-1.netlify.app/images/hero.jpg",
+      "sameAs": [
+        "https://justinjadali.com",
+        "https://www.instagram.com/justinjadali",
+        "https://x.com/justinjadali",
+        "https://www.linkedin.com/in/justinjadali",
+        "https://github.com/justinjadali",
+        "https://www.reddit.com/user/Justin-Jadali/",
+        "https://www.producthunt.com/@justinjadali",
+        "https://gravatar.com/justinjadali"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "New Haven",
+        "addressRegion": "CT",
+        "addressCountry": "US"
+      },
+      "description": "Justin Jadali is a mechanical engineer and biomedical engineering researcher at Yale University whose work focuses on biomaterials, vascularization, and bioprinting-adjacent tissue engineering.",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Yale University"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of California, Los Angeles"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Irvine Valley College"
+        }
+      ],
+      "knowsAbout": [
+        "Bioengineering",
+        "Biomedical Engineering",
+        "Mechanical Engineering",
+        "Tissue Engineering",
+        "Bioprinting",
+        "Skin and Organ Printing",
+        "Biomaterials",
+        "Vascularization",
+        "Alginate Microparticles"
+      ],
+      "knowsLanguage": [
+        "English",
+        "Farsi"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://justinjadali-1.netlify.app/#website",
+      "name": "Justin Jadali",
+      "url": "https://justinjadali-1.netlify.app/",
+      "description": "Justin Jadali is a mechanical engineer and biomedical engineering researcher at Yale working on alginate biomaterials, vascularization, and bioprinting.",
+      "publisher": {
+        "@id": "https://justinjadali-1.netlify.app/#person"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://justinjadali-1.netlify.app/about.html#webpage",
+      "url": "https://justinjadali-1.netlify.app/about.html",
+      "name": "About Justin Jadali",
+      "isPartOf": {
+        "@id": "https://justinjadali-1.netlify.app/#website"
+      },
+      "mainEntity": {
+        "@id": "https://justinjadali-1.netlify.app/#person"
+      }
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/style.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const _sb=supabase.createClient('https://aowblircaymwuymcmllh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2JsaXJjYXltd3V5bWNtbGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzExMjcsImV4cCI6MjA2NzkwNzEyN30.qS7jxVwu83zEYMvxNo7C_2dtVrSZ6wYIFiNtoN69UkQ');
+  const _cid='Justin Jadali';
+  async function loadSBLinks(){
+    const[{data:soc},{data:news}]=await Promise.all([
+      _sb.from('social_media').select('*').eq('client_id',_cid),
+      _sb.from('news_links').select('*').eq('client_id',_cid)
+    ]);
+    const render=(ids,data)=>ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el||!data)return;
+      el.innerHTML='';
+      data.forEach(l=>{
+        const a=document.createElement('a');
+        a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
+        a.innerHTML='<img src="'+l.icon+'" alt="'+l.name+'" style="width:30px;height:30px;border-radius:4px"/>';
+        el.appendChild(a);
+      });
+    });
+    render(['sml-soc-about'],soc);
+    render(['sml-news-about'],news);
+  }
+  document.addEventListener('DOMContentLoaded',loadSBLinks);
+})();
+</script>
+</head>
+<body>
+
+<!-- ══ NAV ═══════════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" href="/">Justin<span> Jadali</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a class="active" href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ PAGE HERO ═════════════════════════════════════════════════ -->
+<div class="pg-hero">
+  <p class="eyebrow" style="color:rgba(255,255,255,.55)">Learn More</p>
+  <h1>Justin Jadali</h1>
+  <p class="pg-sub">Mechanical engineer and biomedical engineering researcher working where materials science, fabrication, and tissue engineering meet.</p>
+</div>
+
+<!-- ══ PROFILE CARD ══════════════════════════════════════════════ -->
+<div class="pc-wrap">
+  <div class="pc">
+    <div class="pc-ph"><img src="images/hero.jpg" alt="Justin Jadali"/></div>
+    <div>
+      <div class="pc-nm">Justin Jadali</div>
+      <div class="pc-rl">Mechanical Engineer &amp; Biomedical Engineering Researcher</div>
+      <div class="pc-lc">New Haven, Connecticut</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT SECTIONS + SIDEBAR ══════════════════════════════════ -->
+<div class="am-wrap">
+  <div class="am-inner">
+    <div>
+
+      <div class="csec">
+        <p class="cey">Research</p>
+        <h2>Biomaterials and vascularization at Yale</h2>
+        <p>Justin Jadali is a mechanical engineer and biomedical engineering researcher based in New Haven, where he conducts tissue engineering research at Yale University. His work centers on alginate-based microparticles: how they are fabricated, how their material properties can be tuned, and how those properties influence the formation of microvascular networks in three-dimensional environments.</p>
+        <p>In the lab, Justin fabricates alginate microparticles and is currently comparing <a href="calcium-zinc-crosslinking-alginate-microparticles.html">calcium versus zinc crosslinking</a> across batches. He runs co-culture experiments with endothelial cells, pericytes, and fibroblasts, then uses microscopy to assess microvessel formation and structure. The goal is to quantify how particles and their release cues change vessel self-assembly in 3D gels and in bioprinted skin models, a question he unpacks in his essay on <a href="vascularization-challenge-engineered-tissue.html">why vascularization limits engineered tissue</a>.</p>
+      </div>
+
+      <div class="csec">
+        <p class="cey">Approach</p>
+        <h2>An engineering–biology bridge</h2>
+        <p>Jadali’s training spans mechanical engineering, materials science, and the life sciences. Alongside his engineering coursework, he completed a year of biology and a year of organic chemistry as an undergraduate, and at Yale he is pursuing a certificate in Physical and Engineering Biology. That combination lets him move between materials processing at the bench and wet-lab cell culture without handing the problem off at the boundary between disciplines.</p>
+        <p>His technical toolkit reflects that range: polymer processing and microparticle fabrication workflows, SOP-driven cell culture, microscopy for structural and cellular analysis, and laboratory workflow planning. From the engineering side he brings fabrication and prototyping experience, using additive manufacturing for rapid iteration on research hardware. Readers interested in the technical side of his work can follow <a href="https://github.com/justinjadali" target="_blank" rel="noopener">Justin’s GitHub activity</a>.</p>
+      </div>
+
+      <div class="csec">
+        <p class="cey">Methods</p>
+        <h2>Reproducibility as a design constraint</h2>
+        <p>Justin treats reproducibility as something to engineer into an experiment rather than check for afterward. He keeps detailed protocols, tracks batch-level variables such as crosslinker concentration and particle size, and designs comparisons so that one factor changes at a time. In biomaterials research, where small differences in a gel or a cell passage can shift an outcome, that discipline is what makes a result interpretable.</p>
+        <p>He has written about the specific habits behind this approach (documentation, batch records, and controlled variables) in a piece on <a href="designing-reproducibility-tissue-engineering-experiments.html">reproducible tissue engineering workflows</a>. It is the same approach he applies when following and refining standard operating procedures for cell culture work in the lab.</p>
+      </div>
+
+      <div class="csec">
+        <p class="cey">Education</p>
+        <h2>An accelerated academic trajectory</h2>
+        <p>After earning a perfect 36 on the ACT, Justin graduated from high school at 16, skipping the final two years, and enrolled at Irvine Valley College. By 18 he had completed three Associate of Science degrees, in Physics, Mathematics, and Natural Sciences, and had served as a student ambassador for the college.</p>
+        <p>He then earned a B.S. in Mechanical Engineering at UCLA at age 20 as part of the class of 2025, and is finishing an M.S. in Mechanical Engineering and Materials Science at Yale at 21. At Yale he has also served as a teaching assistant for the mechanical engineering capstone course. His academic history and roles are summarized on <a href="https://www.linkedin.com/in/justinjadali" target="_blank" rel="noopener">his LinkedIn profile</a>.</p>
+      </div>
+
+      <div class="csec">
+        <p class="cey">Leadership &amp; Background</p>
+        <h2>Execution, mentorship, and early fabrication</h2>
+        <p>Before graduate research, Justin Jadali founded and ran an e-commerce business that shipped to customers in more than 30 countries and grew to about ten employees before he sold it. Building that operation taught him execution under deadlines, accountability for outcomes, and how to manage people and logistics, habits that transfer directly to running an experimental pipeline. His startup-side interests are reflected on <a href="https://www.producthunt.com/@justinjadali" target="_blank" rel="noopener">his Product Hunt profile</a>.</p>
+        <p>His interest in engineering started early. At 12 he built a largely 3D-printed 3D printer from the open-source Snappy 3.0 design, and he later volunteered at his middle school teaching students how to use 3D printers. Justin grew up in Newport Beach, California, is of Persian heritage, and speaks English and Farsi. He shares occasional updates through <a href="https://x.com/justinjadali" target="_blank" rel="noopener">his posts on X</a>.</p>
+      </div>
+
+    </div>
+
+    <aside class="sidebar-facts">
+      <div class="sb-box">
+        <div class="sb-title">Quick Facts</div>
+        <div class="fr"><span class="fl">Name</span><span class="fv">Justin Jadali</span></div>
+        <div class="fr"><span class="fl">Graduate</span><span class="fv">M.S., Yale University (MEMS)</span></div>
+        <div class="fr"><span class="fl">Undergrad</span><span class="fv">B.S. Mech. Eng., UCLA ’25</span></div>
+        <div class="fr"><span class="fl">Focus</span><span class="fv">Biomaterials &amp; Vascularization</span></div>
+        <div class="fr"><span class="fl">Hometown</span><span class="fv">Newport Beach, CA</span></div>
+        <div class="fr"><span class="fl">Languages</span><span class="fv">English, Farsi</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ══ SOCIAL + PRESS ACCORDION ══════════════════════════════════ -->
+<div class="acc-section" style="background:var(--off)">
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this,'s-about')">Follow Justin Jadali on Social Media <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="s-about"><div id="sml-soc-about" class="social-media-list"></div></div>
+    <button class="acc-btn" onclick="tog(this,'n-about')">Justin Jadali in the Press <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="n-about"><div id="sml-news-about" class="social-media-list"></div></div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Justin Jadali. All rights reserved. &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+function tog(btn,id){
+  const c=document.getElementById(id),open=c.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.acc-btn').forEach(e=>e.classList.remove('open'));
+  if(!open){c.classList.add('open');btn.classList.add('open');}
+}
+</script>
+</body>
+</html>

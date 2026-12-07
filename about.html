@@ -25,14 +25,19 @@
       "url": "https://justinjadali-1.netlify.app/",
       "image": "https://justinjadali-1.netlify.app/images/hero.jpg",
       "sameAs": [
-        "https://justinjadali.com",
-        "https://www.instagram.com/justinjadali",
-        "https://x.com/justinjadali",
-        "https://www.linkedin.com/in/justinjadali",
-        "https://github.com/justinjadali",
+        "https://www.quora.com/profile/Justin-Jadali",
         "https://www.reddit.com/user/Justin-Jadali/",
+        "https://github.com/justinjadali",
+        "https://dribbble.com/justinjadali",
+        "https://gravatar.com/justinjadali",
         "https://www.producthunt.com/@justinjadali",
-        "https://gravatar.com/justinjadali"
+        "https://www.f6s.com/justin-jadali",
+        "https://substack.com/@justinjadali",
+        "https://patch.com/users/justin-jadali",
+        "https://www.slideshare.net/justinjadali",
+        "https://medium.com/@justinjadali",
+        "https://scholar.google.com/citations?user=SLnwWeEAAAAJ",
+        "https://www.linkedin.com/in/justinjadali/"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -69,7 +74,33 @@
       "knowsLanguage": [
         "English",
         "Farsi"
-      ]
+      ],
+      "email": "mailto:shayanjadali@gmail.com",
+      "telephone": "+19497021054",
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "How Justin Jadali Approaches Research Reproducibility in New Haven",
+          "url": "https://www.bignewsnetwork.com/news/279414985/how-justin-jadali-approaches-research-reproducibility-in-new-haven",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Big News Network"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Justin Jadali from New Haven Studies Vascularization in Tissue Engineering",
+          "url": "https://www.sunnysidesun.com/online_features/press_releases/justin-jadali-from-new-haven-studies-vascularization-in-tissue-engineering/article_90b49b4e-83e4-5f4f-841a-7350106bcf85.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Sunnyside Sun"
+          }
+        }
+      ],
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Newport Beach, California"
+      }
     },
     {
       "@type": "WebSite",
@@ -80,7 +111,8 @@
       "publisher": {
         "@id": "https://justinjadali-1.netlify.app/#person"
       },
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "datePublished": "2026-11-30"
     },
     {
       "@type": "AboutPage",
@@ -105,6 +137,8 @@
 (function(){
   const _sb=supabase.createClient('https://aowblircaymwuymcmllh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2JsaXJjYXltd3V5bWNtbGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzExMjcsImV4cCI6MjA2NzkwNzEyN30.qS7jxVwu83zEYMvxNo7C_2dtVrSZ6wYIFiNtoN69UkQ');
   const _cid='Justin Jadali';
+  const _ic={quora:['quora','Quora'],reddit:['reddit','Reddit'],github:['github','GitHub'],dribble:['dribbble','Dribbble'],dribbble:['dribbble','Dribbble'],gravatar:['gravatar','Gravatar'],producthunt:['producthunt','Product Hunt'],f6s:['f6s','F6S'],substack:['substack','Substack'],patch:['patch','Patch'],slideshare:['slideshare','SlideShare'],medium:['medium','Medium'],googlescholar:['googlescholar','Google Scholar'],linkedin:['linkedin','LinkedIn'],bignewsnetwork:['bignewsnetwork','Big News Network'],sunnysidesun:['sunnysidesun','Sunnyside Sun']};
+  const _fix=u=>String(u||'').replace('://es.quora.com/','://www.quora.com/').replace('/citations?User=','/citations?user=');
   async function loadSBLinks(){
     const[{data:soc},{data:news}]=await Promise.all([
       _sb.from('social_media').select('*').eq('client_id',_cid),
@@ -116,8 +150,10 @@
       el.innerHTML='';
       data.forEach(l=>{
         const a=document.createElement('a');
-        a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
-        a.innerHTML='<img src="'+l.icon+'" alt="'+l.name+'" style="width:30px;height:30px;border-radius:4px"/>';
+        const m=_ic[String(l.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')]||['link',l.name];
+        a.href=_fix(l.url);a.target='_blank';a.rel='noopener noreferrer';a.title=m[1];
+        const img=document.createElement('img');img.src='/images/icons/'+m[0]+'.svg';img.alt=m[1];img.width=30;img.height=30;img.style.borderRadius='4px';
+        a.appendChild(img);
         el.appendChild(a);
       });
     });
@@ -142,7 +178,6 @@
 
 <!-- ══ PAGE HERO ═════════════════════════════════════════════════ -->
 <div class="pg-hero">
-  <p class="eyebrow" style="color:rgba(255,255,255,.55)">Learn More</p>
   <h1>Justin Jadali</h1>
   <p class="pg-sub">Mechanical engineer and biomedical engineering researcher working where materials science, fabrication, and tissue engineering meet.</p>
 </div>
@@ -150,7 +185,7 @@
 <!-- ══ PROFILE CARD ══════════════════════════════════════════════ -->
 <div class="pc-wrap">
   <div class="pc">
-    <div class="pc-ph"><img src="images/hero.jpg" alt="Justin Jadali"/></div>
+    <div class="pc-ph"><img src="images/hero.jpg" alt="Portrait of Justin Jadali, mechanical engineer and biomedical engineering researcher, in his UCLA graduation stole"/></div>
     <div>
       <div class="pc-nm">Justin Jadali</div>
       <div class="pc-rl">Mechanical Engineer &amp; Biomedical Engineering Researcher</div>
@@ -196,7 +231,7 @@
         <p class="cey">Leadership &amp; Background</p>
         <h2>Execution, mentorship, and early fabrication</h2>
         <p>Before graduate research, Justin Jadali founded and ran an e-commerce business that shipped to customers in more than 30 countries and grew to about ten employees before he sold it. Building that operation taught him execution under deadlines, accountability for outcomes, and how to manage people and logistics, habits that transfer directly to running an experimental pipeline. His startup-side interests are reflected on <a href="https://www.producthunt.com/@justinjadali" target="_blank" rel="noopener">his Product Hunt profile</a>.</p>
-        <p>His interest in engineering started early. At 12 he built a largely 3D-printed 3D printer from the open-source Snappy 3.0 design, and he later volunteered at his middle school teaching students how to use 3D printers. Justin grew up in Newport Beach, California, is of Persian heritage, and speaks English and Farsi. He shares occasional updates through <a href="https://x.com/justinjadali" target="_blank" rel="noopener">his posts on X</a>.</p>
+        <p>His interest in engineering started early. At 12 he built a largely 3D-printed 3D printer from the open-source Snappy 3.0 design, and he later volunteered at his middle school teaching students how to use 3D printers. Justin grew up in Newport Beach, California, is of Persian heritage, and speaks English and Farsi. He shares longer-form writing through <a href="https://medium.com/@justinjadali" target="_blank" rel="noopener">his Medium articles</a>.</p>
       </div>
 
     </div>

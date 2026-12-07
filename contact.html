@@ -25,14 +25,19 @@
       "url": "https://justinjadali-1.netlify.app/",
       "image": "https://justinjadali-1.netlify.app/images/hero.jpg",
       "sameAs": [
-        "https://justinjadali.com",
-        "https://www.instagram.com/justinjadali",
-        "https://x.com/justinjadali",
-        "https://www.linkedin.com/in/justinjadali",
-        "https://github.com/justinjadali",
+        "https://www.quora.com/profile/Justin-Jadali",
         "https://www.reddit.com/user/Justin-Jadali/",
+        "https://github.com/justinjadali",
+        "https://dribbble.com/justinjadali",
+        "https://gravatar.com/justinjadali",
         "https://www.producthunt.com/@justinjadali",
-        "https://gravatar.com/justinjadali"
+        "https://www.f6s.com/justin-jadali",
+        "https://substack.com/@justinjadali",
+        "https://patch.com/users/justin-jadali",
+        "https://www.slideshare.net/justinjadali",
+        "https://medium.com/@justinjadali",
+        "https://scholar.google.com/citations?user=SLnwWeEAAAAJ",
+        "https://www.linkedin.com/in/justinjadali/"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -69,7 +74,33 @@
       "knowsLanguage": [
         "English",
         "Farsi"
-      ]
+      ],
+      "email": "mailto:shayanjadali@gmail.com",
+      "telephone": "+19497021054",
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "How Justin Jadali Approaches Research Reproducibility in New Haven",
+          "url": "https://www.bignewsnetwork.com/news/279414985/how-justin-jadali-approaches-research-reproducibility-in-new-haven",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Big News Network"
+          }
+        },
+        {
+          "@type": "NewsArticle",
+          "headline": "Justin Jadali from New Haven Studies Vascularization in Tissue Engineering",
+          "url": "https://www.sunnysidesun.com/online_features/press_releases/justin-jadali-from-new-haven-studies-vascularization-in-tissue-engineering/article_90b49b4e-83e4-5f4f-841a-7350106bcf85.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Sunnyside Sun"
+          }
+        }
+      ],
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Newport Beach, California"
+      }
     },
     {
       "@type": "WebSite",
@@ -80,7 +111,8 @@
       "publisher": {
         "@id": "https://justinjadali-1.netlify.app/#person"
       },
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "datePublished": "2026-11-30"
     },
     {
       "@type": "ContactPage",
@@ -91,6 +123,9 @@
         "@id": "https://justinjadali-1.netlify.app/#website"
       },
       "about": {
+        "@id": "https://justinjadali-1.netlify.app/#person"
+      },
+      "mainEntity": {
         "@id": "https://justinjadali-1.netlify.app/#person"
       }
     }
@@ -105,6 +140,8 @@
 (function(){
   const _sb=supabase.createClient('https://aowblircaymwuymcmllh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2JsaXJjYXltd3V5bWNtbGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzExMjcsImV4cCI6MjA2NzkwNzEyN30.qS7jxVwu83zEYMvxNo7C_2dtVrSZ6wYIFiNtoN69UkQ');
   const _cid='Justin Jadali';
+  const _ic={quora:['quora','Quora'],reddit:['reddit','Reddit'],github:['github','GitHub'],dribble:['dribbble','Dribbble'],dribbble:['dribbble','Dribbble'],gravatar:['gravatar','Gravatar'],producthunt:['producthunt','Product Hunt'],f6s:['f6s','F6S'],substack:['substack','Substack'],patch:['patch','Patch'],slideshare:['slideshare','SlideShare'],medium:['medium','Medium'],googlescholar:['googlescholar','Google Scholar'],linkedin:['linkedin','LinkedIn'],bignewsnetwork:['bignewsnetwork','Big News Network'],sunnysidesun:['sunnysidesun','Sunnyside Sun']};
+  const _fix=u=>String(u||'').replace('://es.quora.com/','://www.quora.com/').replace('/citations?User=','/citations?user=');
   async function loadSBLinks(){
     const[{data:soc},{data:news}]=await Promise.all([
       _sb.from('social_media').select('*').eq('client_id',_cid),
@@ -116,8 +153,10 @@
       el.innerHTML='';
       data.forEach(l=>{
         const a=document.createElement('a');
-        a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
-        a.innerHTML='<img src="'+l.icon+'" alt="'+l.name+'" style="width:30px;height:30px;border-radius:4px"/>';
+        const m=_ic[String(l.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')]||['link',l.name];
+        a.href=_fix(l.url);a.target='_blank';a.rel='noopener noreferrer';a.title=m[1];
+        const img=document.createElement('img');img.src='/images/icons/'+m[0]+'.svg';img.alt=m[1];img.width=30;img.height=30;img.style.borderRadius='4px';
+        a.appendChild(img);
         el.appendChild(a);
       });
     });
@@ -164,8 +203,28 @@
       <div class="ci-title">Let's connect.</div>
 
       <div>
+        <div class="ci-lbl">Email</div>
+        <a class="ci-val" href="mailto:shayanjadali@gmail.com">shayanjadali@gmail.com</a>
+      </div>
+
+      <div>
+        <div class="ci-lbl">Phone</div>
+        <a class="ci-val" href="tel:+19497021054">+1 (949) 702-1054</a>
+      </div>
+
+      <div>
         <div class="ci-lbl">Location</div>
-        <div class="ci-val">New Haven, Connecticut</div>
+        <div class="ci-val">New Haven, CT</div>
+      </div>
+
+      <div>
+        <div class="ci-lbl">Cities</div>
+        <div class="ci-val">New Haven, CT &middot; Newport Beach, CA &middot; Irvine, CA &middot; Los Angeles, CA</div>
+      </div>
+
+      <div>
+        <div class="ci-lbl">Social &amp; Profiles</div>
+        <div class="ci-soc-icons"><a href="https://www.quora.com/profile/Justin-Jadali" target="_blank" rel="noopener noreferrer" title="Quora"><img src="/images/icons/quora.svg" alt="Quora" width="30" height="30"/></a><a href="https://www.reddit.com/user/Justin-Jadali/" target="_blank" rel="noopener noreferrer" title="Reddit"><img src="/images/icons/reddit.svg" alt="Reddit" width="30" height="30"/></a><a href="https://github.com/justinjadali" target="_blank" rel="noopener noreferrer" title="GitHub"><img src="/images/icons/github.svg" alt="GitHub" width="30" height="30"/></a><a href="https://dribbble.com/justinjadali" target="_blank" rel="noopener noreferrer" title="Dribbble"><img src="/images/icons/dribbble.svg" alt="Dribbble" width="30" height="30"/></a><a href="https://gravatar.com/justinjadali" target="_blank" rel="noopener noreferrer" title="Gravatar"><img src="/images/icons/gravatar.svg" alt="Gravatar" width="30" height="30"/></a><a href="https://www.producthunt.com/@justinjadali" target="_blank" rel="noopener noreferrer" title="Product Hunt"><img src="/images/icons/producthunt.svg" alt="Product Hunt" width="30" height="30"/></a><a href="https://www.f6s.com/justin-jadali" target="_blank" rel="noopener noreferrer" title="F6S"><img src="/images/icons/f6s.svg" alt="F6S" width="30" height="30"/></a><a href="https://substack.com/@justinjadali" target="_blank" rel="noopener noreferrer" title="Substack"><img src="/images/icons/substack.svg" alt="Substack" width="30" height="30"/></a><a href="https://patch.com/users/justin-jadali" target="_blank" rel="noopener noreferrer" title="Patch"><img src="/images/icons/patch.svg" alt="Patch" width="30" height="30"/></a><a href="https://www.slideshare.net/justinjadali" target="_blank" rel="noopener noreferrer" title="SlideShare"><img src="/images/icons/slideshare.svg" alt="SlideShare" width="30" height="30"/></a><a href="https://medium.com/@justinjadali" target="_blank" rel="noopener noreferrer" title="Medium"><img src="/images/icons/medium.svg" alt="Medium" width="30" height="30"/></a><a href="https://scholar.google.com/citations?user=SLnwWeEAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar"><img src="/images/icons/googlescholar.svg" alt="Google Scholar" width="30" height="30"/></a><a href="https://www.linkedin.com/in/justinjadali/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><img src="/images/icons/linkedin.svg" alt="LinkedIn" width="30" height="30"/></a></div>
       </div>
     </div>
   </div>

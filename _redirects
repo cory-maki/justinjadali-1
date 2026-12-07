@@ -1,0 +1,13 @@
+# Extensionless and trailing-slash URLs -> canonical .html URLs (301, forced)
+/about    /about.html    301!
+/about/   /about.html    301!
+/calcium-zinc-crosslinking-alginate-microparticles    /calcium-zinc-crosslinking-alginate-microparticles.html    301!
+/calcium-zinc-crosslinking-alginate-microparticles/   /calcium-zinc-crosslinking-alginate-microparticles.html    301!
+/contact    /contact.html    301!
+/contact/   /contact.html    301!
+/designing-reproducibility-tissue-engineering-experiments    /designing-reproducibility-tissue-engineering-experiments.html    301!
+/designing-reproducibility-tissue-engineering-experiments/   /designing-reproducibility-tissue-engineering-experiments.html    301!
+/privacy    /privacy.html    301!
+/privacy/   /privacy.html    301!
+/vascularization-challenge-engineered-tissue    /vascularization-challenge-engineered-tissue.html    301!
+/vascularization-challenge-engineered-tissue/   /vascularization-challenge-engineered-tissue.html    301!

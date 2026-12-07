@@ -28,7 +28,7 @@
         "https://www.quora.com/profile/Justin-Jadali",
         "https://www.reddit.com/user/Justin-Jadali/",
         "https://github.com/justinjadali",
-        "https://dribbble.com/justinjadali",
+        "https://dribbble.com/justin-jadali",
         "https://gravatar.com/justinjadali",
         "https://www.producthunt.com/@justinjadali",
         "https://www.f6s.com/justin-jadali",
@@ -126,7 +126,7 @@
   const _sb=supabase.createClient('https://aowblircaymwuymcmllh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2JsaXJjYXltd3V5bWNtbGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzExMjcsImV4cCI6MjA2NzkwNzEyN30.qS7jxVwu83zEYMvxNo7C_2dtVrSZ6wYIFiNtoN69UkQ');
   const _cid='Justin Jadali';
   const _ic={quora:['quora','Quora'],reddit:['reddit','Reddit'],github:['github','GitHub'],dribble:['dribbble','Dribbble'],dribbble:['dribbble','Dribbble'],gravatar:['gravatar','Gravatar'],producthunt:['producthunt','Product Hunt'],f6s:['f6s','F6S'],substack:['substack','Substack'],patch:['patch','Patch'],slideshare:['slideshare','SlideShare'],medium:['medium','Medium'],googlescholar:['googlescholar','Google Scholar'],linkedin:['linkedin','LinkedIn'],bignewsnetwork:['bignewsnetwork','Big News Network'],sunnysidesun:['sunnysidesun','Sunnyside Sun']};
-  const _fix=u=>String(u||'').replace('://es.quora.com/','://www.quora.com/').replace('/citations?User=','/citations?user=');
+  const _fix=u=>String(u||'').replace('://es.quora.com/','://www.quora.com/').replace('/citations?User=','/citations?user=').replace(/dribbble\.com\/justinjadali(?=\/?$)/,'dribbble.com/justin-jadali');
   async function loadSBLinks(){
     const[{data:soc},{data:news}]=await Promise.all([
       _sb.from('social_media').select('*').eq('client_id',_cid),
